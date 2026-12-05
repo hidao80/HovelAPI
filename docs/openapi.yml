@@ -1,0 +1,131 @@
+openapi: 3.0.3
+info:
+  title: HovelAPI
+  description: |
+    A tiny framework-less REST API built on AltoRouter.
+
+    Every request requires HTTP Basic authentication.
+    Accounts are registered in `config/auth.php` or given by the
+    `HOVELAPI_AUTH_USER` / `HOVELAPI_AUTH_PASSWORD_HASH` environment variables.
+    Outside production (`HOVELAPI_ENV=production`), the default account `test:test` is used
+    when neither environment variable is set.
+  version: 1.0.0
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+servers:
+  - url: http://localhost:8080
+    description: Local server (Docker / Podman / PHP built-in web server)
+security:
+  - basicAuth: []
+tags:
+  - name: users
+    description: User information
+paths:
+  /api/v1/users/{id}:
+    get:
+      tags:
+        - users
+      summary: Get a user
+      description: |
+        Returns the user with the given id.
+        An unknown id still returns 200 with the name `Undefined`.
+
+        Note: the response does not set a `Content-Type` header explicitly,
+        so the server sends the PHP default (`text/html; charset=UTF-8`) with a JSON body.
+      operationId: getUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: User id (digits only; a non-numeric id returns 404)
+          schema:
+            type: integer
+          example: 7
+        - $ref: '#/components/parameters/AcceptLanguage'
+      responses:
+        '200':
+          description: User information
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+              examples:
+                known:
+                  summary: Known user
+                  value:
+                    id: 7
+                    name: Morgan
+                unknown:
+                  summary: Unknown user
+                  value:
+                    id: 999
+                    name: Undefined
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/ServerConfigurationError'
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+  parameters:
+    AcceptLanguage:
+      name: Accept-Language
+      in: header
+      required: false
+      description: |
+        Language of error messages. The first language tag is used (e.g. `ja-JP` → `ja`).
+        Supported: `en`, `ja`. Others fall back to `en`.
+      schema:
+        type: string
+      example: ja,en;q=0.8
+  schemas:
+    User:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          description: User id
+          example: 7
+        name:
+          type: string
+          description: User name, or `Undefined` for an unknown id
+          example: Morgan
+  responses:
+    Unauthorized:
+      description: Credentials are missing or invalid
+      headers:
+        WWW-Authenticate:
+          description: Basic authentication challenge
+          schema:
+            type: string
+          example: Basic realm="Enter username and password."
+      content:
+        text/plain:
+          schema:
+            type: string
+          examples:
+            en:
+              summary: English (default)
+              value: You must be logged in to view this page.
+            ja:
+              summary: 'Accept-Language: ja'
+              value: このページを見るにはログインが必要です。
+    NotFound:
+      description: No route matched (including a non-numeric user id). The body is empty.
+    ServerConfigurationError:
+      description: |
+        The authentication environment variables are invalid, or no account is configured in production.
+        Every request is refused until the configuration is fixed.
+      content:
+        text/plain:
+          schema:
+            type: string
+          example: Server configuration error.
