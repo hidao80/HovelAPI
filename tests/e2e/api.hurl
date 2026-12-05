@@ -46,6 +46,28 @@ HTTP 401
 [Asserts]
 body == "You must be logged in to view this page."
 
+# Rejects request with unknown user
+GET {{base_url}}/api/v1/users/7
+[BasicAuth]
+nobody: test
+HTTP 401
+[Asserts]
+body == "You must be logged in to view this page."
+
+# Uses the primary language of a regional tag (ja-JP -> ja)
+GET {{base_url}}/api/v1/users/7
+Accept-Language: ja-JP
+HTTP 401
+[Asserts]
+body == "このページを見るにはログインが必要です。"
+
+# Unregistered languages fall back to English
+GET {{base_url}}/api/v1/users/7
+Accept-Language: fr-FR,ja;q=0.8
+HTTP 401
+[Asserts]
+body == "You must be logged in to view this page."
+
 # Returns Japanese message for Accept-Language: ja
 GET {{base_url}}/api/v1/users/7
 Accept-Language: ja,en;q=0.8
