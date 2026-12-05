@@ -49,4 +49,13 @@ final class LangTest extends TestCase
 
         $this->assertSame('hello!', __('hello!'));
     }
+
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function testReturnsKeywordMissingFromDictionary(): void
+    {
+        $GLOBALS['lang'] = 'ja';
+
+        $this->assertSame('Not in the dictionary', __('Not in the dictionary'));
+    }
 }

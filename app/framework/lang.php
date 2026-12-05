@@ -33,5 +33,6 @@ function __(string $keyword): string
     static $messages = [];
     $messages[$code] ??= include __DIR__ . '/../lang/' . LANG_FILES[$code];
 
-    return $messages[$code][$keyword];
+    // Keywords missing from the dictionary are returned as written in the source code
+    return $messages[$code][$keyword] ?? $keyword;
 }
