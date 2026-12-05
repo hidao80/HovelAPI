@@ -7,7 +7,5 @@ $hashes = [
     // 'user_name' => 'hashed_password',
 ];
 
-// Default account, taken from environment variables (falls back to test:test when unset).
+// The default account is added from environment variables by addEnvAccount() in app/framework/auth.php.
 // e.g.) HOVELAPI_AUTH_USER=alice HOVELAPI_AUTH_PASSWORD_HASH='$2y$10$...'
-$hashes[getenv('HOVELAPI_AUTH_USER') ?: 'test']
-    = getenv('HOVELAPI_AUTH_PASSWORD_HASH') ?: '$2y$10$tHA2iEds3ij/STXfWtWbPOE5YIkpMRJa7pJDWIwzCNY0lVALVnHQm';

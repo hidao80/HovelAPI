@@ -25,6 +25,8 @@ COPY --chown=appuser:appuser . .
 
 # Production stage: only the files needed at runtime (vendor/ is not used at runtime)
 FROM base AS prod
+# Disable the default test:test account (HOVELAPI_AUTH_USER and HOVELAPI_AUTH_PASSWORD_HASH are required)
+ENV HOVELAPI_ENV=production
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 COPY --chown=appuser:appuser app ./app
 COPY --chown=appuser:appuser config ./config

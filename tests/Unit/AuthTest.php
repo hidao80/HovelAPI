@@ -2,7 +2,9 @@
 
 namespace Tests\Unit;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 
 /**
  * Unit tests for requireBasicAuth() in app/framework/auth.php.
@@ -29,6 +31,67 @@ final class AuthTest extends TestCase
     {
         $this->assertIsArray($GLOBALS['hashes']);
         $this->assertArrayHasKey('test', $GLOBALS['hashes']);
+    }
+
+    public function testAddsTestAccountWhenEnvIsUnset(): void
+    {
+        $hashes = addEnvAccount([], []);
+
+        $this->assertTrue(password_verify('test', $hashes['test']));
+    }
+
+    public function testAddsAccountFromEnv(): void
+    {
+        $hash = password_hash('secret', PASSWORD_BCRYPT);
+
+        $hashes = addEnvAccount([], ['HOVELAPI_AUTH_USER' => 'alice', 'HOVELAPI_AUTH_PASSWORD_HASH' => $hash]);
+
+        $this->assertSame(['alice' => $hash], $hashes);
+    }
+
+    public function testAcceptsZeroAsUserName(): void
+    {
+        $hash = password_hash('secret', PASSWORD_BCRYPT);
+
+        $hashes = addEnvAccount([], ['HOVELAPI_AUTH_USER' => '0', 'HOVELAPI_AUTH_PASSWORD_HASH' => $hash]);
+
+        $this->assertSame(['0' => $hash], $hashes);
+    }
+
+    public function testNoDefaultAccountInProduction(): void
+    {
+        $hashes = ['bob' => password_hash('secret', PASSWORD_BCRYPT)];
+
+        $this->assertSame($hashes, addEnvAccount($hashes, ['HOVELAPI_ENV' => 'production']));
+    }
+
+    /**
+     * @return array<string, array{array<string, string>, array<string, string>}>
+     */
+    public static function invalidEnvProvider(): array
+    {
+        $hash = '$2y$10$tHA2iEds3ij/STXfWtWbPOE5YIkpMRJa7pJDWIwzCNY0lVALVnHQm';
+
+        return [
+            'no account in production' => [[], ['HOVELAPI_ENV' => 'production']],
+            'only user'                => [[], ['HOVELAPI_AUTH_USER' => 'alice']],
+            'only hash'                => [[], ['HOVELAPI_AUTH_PASSWORD_HASH' => $hash]],
+            'plain text password'      => [[], ['HOVELAPI_AUTH_USER' => 'alice', 'HOVELAPI_AUTH_PASSWORD_HASH' => 'secret']],
+            'expanded hash'            => [[], ['HOVELAPI_AUTH_USER' => 'alice', 'HOVELAPI_AUTH_PASSWORD_HASH' => 'tHA2iEds3ij']],
+            'duplicate user'           => [['alice' => $hash], ['HOVELAPI_AUTH_USER' => 'alice', 'HOVELAPI_AUTH_PASSWORD_HASH' => $hash]],
+        ];
+    }
+
+    /**
+     * @param array<string, string> $hashes
+     * @param array<string, string> $env
+     */
+    #[DataProvider('invalidEnvProvider')]
+    public function testThrowsForInvalidEnv(array $hashes, array $env): void
+    {
+        $this->expectException(RuntimeException::class);
+
+        addEnvAccount($hashes, $env);
     }
 
     public function testReturnsUserNameForValidCredentials(): void

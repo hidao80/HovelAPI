@@ -20,7 +20,11 @@ jobs:
 
       - name: Start container
         run: |
-          docker run -d --name hovelapi -p 8080:8080 hovelapi:prod
+          # The production image has no default account, so pass the test:test account used by tests/e2e
+          docker run -d --name hovelapi -p 8080:8080 \
+            -e HOVELAPI_AUTH_USER=test \
+            -e HOVELAPI_AUTH_PASSWORD_HASH='$2y$10$tHA2iEds3ij/STXfWtWbPOE5YIkpMRJa7pJDWIwzCNY0lVALVnHQm' \
+            hovelapi:prod
           for i in $(seq 1 30); do
             curl -s -o /dev/null http://localhost:8080/ && exit 0
             sleep 1
