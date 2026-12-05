@@ -1,0 +1,44 @@
+name: E2E
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build production image
+        run: docker build --target prod -t hovelapi:prod .
+
+      - name: Start container
+        run: |
+          docker run -d --name hovelapi -p 8080:8080 hovelapi:prod
+          for i in $(seq 1 30); do
+            curl -s -o /dev/null http://localhost:8080/ && exit 0
+            sleep 1
+          done
+          docker logs hovelapi
+          exit 1
+
+      - name: Install Hurl
+        env:
+          HURL_VERSION: '8.1.0'
+        run: |
+          curl -fsSLO "https://github.com/Orange-OpenSource/hurl/releases/download/${HURL_VERSION}/hurl_${HURL_VERSION}_amd64.deb"
+          curl -fsSL "https://github.com/Orange-OpenSource/hurl/releases/download/${HURL_VERSION}/hurl_${HURL_VERSION}_amd64.deb.sha256" | awk '{print $1}' > hurl.sha256
+          echo "$(cat hurl.sha256)  hurl_${HURL_VERSION}_amd64.deb" | sha256sum -c -
+          sudo apt-get install -y "./hurl_${HURL_VERSION}_amd64.deb"
+
+      - name: Run E2E tests
+        run: hurl --test --variable base_url=http://localhost:8080 tests/e2e/*.hurl
+
+      - name: Show container logs
+        if: failure()
+        run: docker logs hovelapi
