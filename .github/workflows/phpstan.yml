@@ -52,6 +52,19 @@ jobs:
           separator: "\n"
           safe_output: false
 
+      # php -l runs on the real PHP engine and catches compile errors PHPStan misses (e.g. a function declared twice)
+      - name: Run php -l
+        if: steps.changed-files.outputs.any_changed == 'true'
+        env:
+          CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
+        run: |
+          mapfile -t files <<< "$CHANGED_FILES"
+          status=0
+          for file in "${files[@]}"; do
+            php -l "$file" || status=1
+          done
+          exit $status
+
       - name: Run PHPStan
         if: steps.changed-files.outputs.any_changed == 'true'
         env:

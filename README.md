@@ -2,7 +2,7 @@
 
 ![HovelAPI](docs/social-preview.svg)
 
-![Framework None](https://img.shields.io/badge/Framework-None-blue.svg) [![License](https://img.shields.io/github/license/hidao80/HovelAPI)](/LICENSE) ![phpstan workflow](https://github.com/hidao80/HovelAPI/actions/workflows/phpstan.yml/badge.svg) ![phpunit workflow](https://github.com/hidao80/HovelAPI/actions/workflows/phpunit.yml/badge.svg) ![lint workflow](https://github.com/hidao80/HovelAPI/actions/workflows/lint.yml/badge.svg) ![audit workflow](https://github.com/hidao80/HovelAPI/actions/workflows/audit.yml/badge.svg) ![docker build workflow](https://github.com/hidao80/HovelAPI/actions/workflows/docker-build.yml/badge.svg) ![e2e workflow](https://github.com/hidao80/HovelAPI/actions/workflows/e2e.yml/badge.svg)
+![Framework None](https://img.shields.io/badge/Framework-None-blue.svg) [![License](https://img.shields.io/github/license/hidao80/HovelAPI)](/LICENSE) ![phpstan workflow](https://github.com/hidao80/HovelAPI/actions/workflows/phpstan.yml/badge.svg) ![phpunit workflow](https://github.com/hidao80/HovelAPI/actions/workflows/phpunit.yml/badge.svg) ![audit workflow](https://github.com/hidao80/HovelAPI/actions/workflows/audit.yml/badge.svg) ![docker build workflow](https://github.com/hidao80/HovelAPI/actions/workflows/docker-build.yml/badge.svg) ![e2e workflow](https://github.com/hidao80/HovelAPI/actions/workflows/e2e.yml/badge.svg)
 
 ## Requirements
 
