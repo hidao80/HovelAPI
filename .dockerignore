@@ -1,0 +1,44 @@
+# Dependencies
+vendor
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# Tests and coverage
+.phpunit.result.cache
+.phpunit.cache
+coverage
+
+# Documentation
+*.md
+
+# CI/CD
+.github
+
+# AI working files
+z-ai
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+Dockerfile*
+docker-compose*
+.dockerignore
