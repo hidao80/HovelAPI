@@ -1,0 +1,22 @@
+{
+    "name": "hidao80/hovel-api",
+    "description": "A tiny framework-less REST API built on AltoRouter.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.4.1"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:unit": "phpunit --testsuite Unit",
+        "test:feature": "phpunit --testsuite Feature"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^13.5"
+    }
+}
