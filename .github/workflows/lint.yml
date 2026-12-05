@@ -3,6 +3,10 @@ on:
   push:
     branches:
       - main
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   lint:
@@ -24,14 +28,17 @@ jobs:
         with:
           files: '**/*.php'
           files_ignore: 'vendor/**'
+          separator: "\n"
+          safe_output: false
 
       - name: Run php -l
         if: steps.changed-files.outputs.any_changed == 'true'
         env:
           CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
         run: |
+          mapfile -t files <<< "$CHANGED_FILES"
           status=0
-          for file in $CHANGED_FILES; do
+          for file in "${files[@]}"; do
             php -l "$file" || status=1
           done
           exit $status

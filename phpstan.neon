@@ -1,0 +1,9 @@
+parameters:
+    scanDirectories:
+        - app
+        - config
+    ignoreErrors:
+        -
+            identifier: variable.undefined
+            path: tests/bootstrap.php
+    reportUnmatchedIgnoredErrors: false
