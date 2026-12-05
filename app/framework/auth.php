@@ -18,7 +18,8 @@ function requireBasicAuth(): string
             $_SERVER['PHP_AUTH_PW'],
             isset($hashes[$_SERVER['PHP_AUTH_USER']])
                 ? $hashes[$_SERVER['PHP_AUTH_USER']]
-                : '$2y$10$abcdefghijklmnopqrstuv' // Prevent extreme speed only when username does not exist
+                // Valid bcrypt hash so that unknown user names take as long as known ones
+                : '$2y$10$mehR93HYBtD4zebjQV21TOqDWgK0djDipbYKcQANc5RNBW0yatUfi'
         )
     ) {
         // First time or when authentication fails
