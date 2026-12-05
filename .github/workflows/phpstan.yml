@@ -62,6 +62,8 @@ jobs:
         if: steps.changed-files.outputs.any_changed == 'true'
         env:
           CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
+        # Container jobs default to sh, which has no mapfile or <<<
+        shell: bash
         run: |
           mapfile -t files <<< "$CHANGED_FILES"
           status=0
@@ -74,6 +76,7 @@ jobs:
         if: steps.changed-files.outputs.any_changed == 'true'
         env:
           CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
+        shell: bash
         run: |
           mapfile -t files <<< "$CHANGED_FILES"
           vendor/bin/phpstan analyze --memory-limit=-1 -l 3 --error-format=github "${files[@]}"
