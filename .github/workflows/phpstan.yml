@@ -2,8 +2,7 @@ name: PHPStan
 on:
   push:
     branches:
-      # Only branch names beginning with "TEST-" are considered
-      - TEST-*
+      - main
 
 jobs:
   phpstan:
