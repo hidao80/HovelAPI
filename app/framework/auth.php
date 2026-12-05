@@ -9,7 +9,7 @@ require_once __DIR__ . '/../../config/auth.php';
  *
  * @return string Logged-in user name
  */
-function requireBasicAuth()
+function requireBasicAuth(): string
 {
     global $hashes;
 

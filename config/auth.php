@@ -2,6 +2,7 @@
 
 // Pre-generated array of per-user password hashes.
 // e.g.) php -r 'echo password_hash("test", PASSWORD_BCRYPT), PHP_EOL;'
+/** @var array<string, string> $hashes User name => bcrypt password hash */
 $hashes = [
     // 'user_name' => 'hashed_password',
 ];
