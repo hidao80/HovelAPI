@@ -9,9 +9,9 @@ use PHPUnit\Framework\TestCase;
 /**
  * Unit tests for __() in app/framework/lang.php.
  *
- * __() loads the dictionary with include_once into a function-local variable,
- * so it can only be called once per process. Each test therefore runs in its
- * own process and calls __() exactly once.
+ * __() caches each language's dictionary in a static variable. The translation
+ * tests change $GLOBALS['lang'], so each runs in its own process to keep that
+ * change from leaking into other tests.
  */
 final class LangTest extends TestCase
 {
@@ -39,5 +39,14 @@ final class LangTest extends TestCase
         $GLOBALS['lang'] = 'ja';
 
         $this->assertSame('こんにちは！', __('hello!'));
+    }
+
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function testUnsupportedLanguageFallsBackToEnglish(): void
+    {
+        $GLOBALS['lang'] = '../../config/auth';
+
+        $this->assertSame('hello!', __('hello!'));
     }
 }
