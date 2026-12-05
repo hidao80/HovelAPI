@@ -8,7 +8,7 @@ Key conventions:
 
 - Routes are declared in `routes/api.php` with AltoRouter syntax, e.g. `$router->map('GET', '/api/v1/users/[i:id]', fn ...)`.
 - API functions are declared in `app/api/v1/functions.php`. New routes and API files must be loaded with `require_once` in `public/index.php`.
-- Basic authentication accounts are bcrypt hashes in the `$hashes` array in `config/auth.php`. The default account is set with the `HOVELAPI_AUTH_USER` and `HOVELAPI_AUTH_PASSWORD_HASH` (bcrypt hash) environment variables and falls back to `test:test` when they are unset.
+- Basic authentication accounts are bcrypt hashes in the `$hashes` array in `config/auth.php`. The default account is set with the `HOVELAPI_AUTH_USER` and `HOVELAPI_AUTH_PASSWORD_HASH` (bcrypt hash) environment variables and falls back to `test:test` when both are unset, except when `HOVELAPI_ENV=production` (set in the production image). Setting only one of them, or an invalid bcrypt hash, is an error.
 - Dictionary files in `app/lang/` return an associative array (`return ['keyword' => 'translation'];`). Each language must be registered in the `LANG_FILES` constant in `app/framework/lang.php`. Translate with `__('keyword')`; unregistered languages fall back to English.
 - Example: `curl -u test:test http://localhost:8080/api/v1/users/7` returns `{"id":7,"name":"Morgan"}`.
 

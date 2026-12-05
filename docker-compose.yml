@@ -6,7 +6,7 @@ services:
     ports:
       - "8080:8080"
     environment:
-      # Passed through from the host or .env when set (default account: test:test)
+      # Passed through from the host or .env when set (default account: test:test; tests always use test:test)
       - HOVELAPI_AUTH_USER
       - HOVELAPI_AUTH_PASSWORD_HASH
     volumes:

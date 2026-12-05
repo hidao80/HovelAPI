@@ -20,13 +20,13 @@ docker compose up
 
 # Production build
 docker build --target prod -t hovelapi .
-docker run -p 8080:8080 hovelapi
+docker run -p 8080:8080 -e HOVELAPI_AUTH_USER=alice -e HOVELAPI_AUTH_PASSWORD_HASH='$2y$10$...' hovelapi
 
-# call API
+# call API (development)
 curl -u test:test http://localhost:8080/api/v1/users/7
 ```
 
-> **Note:** The default account is `test:test`. Set the [environment variables](#authentication-environment-variables) before running in production.
+> **Note:** The default account `test:test` is disabled in the production image. Set the [environment variables](#authentication-environment-variables) to run it.
 
 ### Run with Podman
 
@@ -36,7 +36,7 @@ podman compose up
 
 # Production build
 podman build --target prod -t hovelapi .
-podman run -p 8080:8080 hovelapi
+podman run -p 8080:8080 -e HOVELAPI_AUTH_USER=alice -e HOVELAPI_AUTH_PASSWORD_HASH='$2y$10$...' hovelapi
 ```
 
 ## Install
@@ -95,12 +95,14 @@ php -r 'echo password_hash("password_string", PASSWORD_BCRYPT), PHP_EOL;'
 ### Authentication environment variables
 
 The default account is taken from the following environment variables.  
-When they are not set, the account `test:test` is used. Set both of them.
+When neither is set, the account `test:test` is used, except when `HOVELAPI_ENV=production` (set in the production image), where no default account is added.  
+Startup fails when only one of them is set, when the hash is not a valid bcrypt hash, or when the user name is already defined in `config/auth.php`.
 
 | Variable | Description |
 | --- | --- |
 | `HOVELAPI_AUTH_USER` | User name of the default account |
 | `HOVELAPI_AUTH_PASSWORD_HASH` | bcrypt hash of the password (created with the command above) |
+| `HOVELAPI_ENV` | `production` disables the default `test:test` account |
 
 The hash contains `$`, so wrap it in single quotes in the shell.
 
