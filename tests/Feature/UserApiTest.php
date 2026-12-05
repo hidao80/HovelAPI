@@ -29,7 +29,10 @@ final class UserApiTest extends TestCase
         $null = PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null';
         $descriptors = [0 => ['pipe', 'r'], 1 => ['file', $null, 'w'], 2 => ['file', $null, 'w']];
 
-        $process = proc_open($command, $descriptors, $pipes);
+        // Pass the test credentials set in tests/bootstrap.php to the server.
+        $env = array_merge(getenv(), \TEST_AUTH_ENV);
+
+        $process = proc_open($command, $descriptors, $pipes, null, $env);
         if (!is_resource($process)) {
             throw new RuntimeException('Failed to start the built-in web server.');
         }
