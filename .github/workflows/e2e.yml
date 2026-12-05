@@ -10,7 +10,8 @@ permissions:
 
 jobs:
   e2e:
-    runs-on: ubuntu-latest
+    # Hurl's .deb depends on libxml2, which is not installable on ubuntu-26.04 (ubuntu-latest)
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
