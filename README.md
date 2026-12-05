@@ -1,13 +1,8 @@
 # HovelAPI
 
-![Framework None](https://img.shields.io/badge/Framework-None-blue.svg)
-[![License](https://img.shields.io/github/license/hidao80/HovelAPI)](/LICENSE)
-![phpstan workflow](https://github.com/hidao80/HovelAPI/actions/workflows/phpstan.yml/badge.svg)
-![phpunit workflow](https://github.com/hidao80/HovelAPI/actions/workflows/phpunit.yml/badge.svg)
-![lint workflow](https://github.com/hidao80/HovelAPI/actions/workflows/lint.yml/badge.svg)
-![audit workflow](https://github.com/hidao80/HovelAPI/actions/workflows/audit.yml/badge.svg)
-![docker build workflow](https://github.com/hidao80/HovelAPI/actions/workflows/docker-build.yml/badge.svg)
-![e2e workflow](https://github.com/hidao80/HovelAPI/actions/workflows/e2e.yml/badge.svg)
+![HovelAPI](docs/social-preview.svg)
+
+![Framework None](https://img.shields.io/badge/Framework-None-blue.svg) [![License](https://img.shields.io/github/license/hidao80/HovelAPI)](/LICENSE) ![phpstan workflow](https://github.com/hidao80/HovelAPI/actions/workflows/phpstan.yml/badge.svg) ![phpunit workflow](https://github.com/hidao80/HovelAPI/actions/workflows/phpunit.yml/badge.svg) ![lint workflow](https://github.com/hidao80/HovelAPI/actions/workflows/lint.yml/badge.svg) ![audit workflow](https://github.com/hidao80/HovelAPI/actions/workflows/audit.yml/badge.svg) ![docker build workflow](https://github.com/hidao80/HovelAPI/actions/workflows/docker-build.yml/badge.svg) ![e2e workflow](https://github.com/hidao80/HovelAPI/actions/workflows/e2e.yml/badge.svg)
 
 ## Requirements
 
@@ -31,7 +26,7 @@ docker run -p 8080:8080 hovelapi
 curl -u test:test http://localhost:8080/api/v1/users/7
 ```
 
-> **Note:** The production image includes `config/auth.php`. Change the default `test:test` account before building it.
+> **Note:** The default account is `test:test`. Set the [environment variables](#authentication-environment-variables) before running in production.
 
 ### Run with Podman
 
@@ -95,6 +90,34 @@ The hashes are created as follows:
 
 ```sh
 php -r 'echo password_hash("password_string", PASSWORD_BCRYPT), PHP_EOL;'
+```
+
+### Authentication environment variables
+
+The default account is taken from the following environment variables.  
+When they are not set, the account `test:test` is used. Set both of them.
+
+| Variable | Description |
+| --- | --- |
+| `HOVELAPI_AUTH_USER` | User name of the default account |
+| `HOVELAPI_AUTH_PASSWORD_HASH` | bcrypt hash of the password (created with the command above) |
+
+The hash contains `$`, so wrap it in single quotes in the shell.
+
+```sh
+# built-in web server
+HOVELAPI_AUTH_USER=alice HOVELAPI_AUTH_PASSWORD_HASH='$2y$10$...' php -S localhost:8080 -t public
+
+# Docker / Podman
+docker run -p 8080:8080 -e HOVELAPI_AUTH_USER=alice -e HOVELAPI_AUTH_PASSWORD_HASH='$2y$10$...' hovelapi
+```
+
+`docker compose` reads them from the shell or a `.env` file. In `.env`, wrap the hash in single quotes so that `$` is not expanded:
+
+```sh
+# .env
+HOVELAPI_AUTH_USER=alice
+HOVELAPI_AUTH_PASSWORD_HASH='$2y$10$...'
 ```
 
 For mac and LInux, when accessing the API from `curl`, etc., the API can be accessed by sending the http header with the result of the following command:

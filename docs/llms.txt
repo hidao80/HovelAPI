@@ -8,7 +8,7 @@ Key conventions:
 
 - Routes are declared in `routes/api.php` with AltoRouter syntax, e.g. `$router->map('GET', '/api/v1/users/[i:id]', fn ...)`.
 - API functions are declared in `app/api/v1/functions.php`. New routes and API files must be loaded with `require_once` in `public/index.php`.
-- Basic authentication accounts are bcrypt hashes in the `$hashes` array in `config/auth.php` (default account: `test:test`; change it before deploying).
+- Basic authentication accounts are bcrypt hashes in the `$hashes` array in `config/auth.php`. The default account is set with the `HOVELAPI_AUTH_USER` and `HOVELAPI_AUTH_PASSWORD_HASH` (bcrypt hash) environment variables and falls back to `test:test` when they are unset.
 - Dictionary files in `app/lang/` return an associative array (`return ['keyword' => 'translation'];`). Each language must be registered in the `LANG_FILES` constant in `app/framework/lang.php`. Translate with `__('keyword')`; unregistered languages fall back to English.
 - Example: `curl -u test:test http://localhost:8080/api/v1/users/7` returns `{"id":7,"name":"Morgan"}`.
 
@@ -24,7 +24,7 @@ Key conventions:
 - [app/api/v1/functions.php](https://raw.githubusercontent.com/hidao80/HovelAPI/main/app/api/v1/functions.php): API functions called by routes
 - [app/framework/auth.php](https://raw.githubusercontent.com/hidao80/HovelAPI/main/app/framework/auth.php): Basic authentication (`requireBasicAuth()`)
 - [app/framework/lang.php](https://raw.githubusercontent.com/hidao80/HovelAPI/main/app/framework/lang.php): Language detection, `LANG_FILES` allowlist and `__()` translator
-- [config/auth.php](https://raw.githubusercontent.com/hidao80/HovelAPI/main/config/auth.php): Basic authentication accounts (bcrypt hashes)
+- [config/auth.php](https://raw.githubusercontent.com/hidao80/HovelAPI/main/config/auth.php): Basic authentication accounts (bcrypt hashes, default account from environment variables)
 
 ## Development
 

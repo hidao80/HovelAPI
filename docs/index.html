@@ -12,13 +12,13 @@
   <meta property="og:title" content="HovelAPI - A tiny framework-less REST API for PHP">
   <meta property="og:description" content="A tiny framework-less REST API for PHP, built on AltoRouter. Routing, Basic authentication and multilingual messages in a handful of plain PHP files.">
   <meta property="og:url" content="https://hidao80.github.io/HovelAPI/">
-  <meta property="og:image" content="https://raw.githubusercontent.com/hidao80/HovelAPI/main/social-preview.png">
+  <meta property="og:image" content="https://raw.githubusercontent.com/hidao80/HovelAPI/main/docs/social-preview.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="HovelAPI - A tiny framework-less REST API for PHP">
   <meta name="twitter:description" content="A tiny framework-less REST API for PHP, built on AltoRouter. Routing, Basic authentication and multilingual messages in a handful of plain PHP files.">
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/hidao80/HovelAPI/main/social-preview.png">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/hidao80/HovelAPI/main/docs/social-preview.png">
 
   <script type="application/ld+json">
     {
@@ -31,7 +31,7 @@
       "programmingLanguage": "PHP",
       "runtimePlatform": "PHP 8.4+",
       "license": "https://opensource.org/licenses/MIT",
-      "image": "https://raw.githubusercontent.com/hidao80/HovelAPI/main/social-preview.png",
+      "image": "https://raw.githubusercontent.com/hidao80/HovelAPI/main/docs/social-preview.png",
       "author": {
         "@type": "Person",
         "name": "hidao80",
@@ -128,7 +128,7 @@
           </template>
         </h2>
         <figure class="preview">
-          <img src="https://raw.githubusercontent.com/hidao80/HovelAPI/main/social-preview.png" width="1280" height="640" loading="lazy" alt="HovelAPI social preview">
+          <img src="social-preview.png" width="1280" height="640" loading="lazy" alt="HovelAPI social preview">
           <figcaption>
             <template type="language-group">
               <span language="en">A request with Basic authentication returns the user as JSON.</span>
@@ -398,12 +398,12 @@ hurl --test --variable base_url=http://localhost:8080 tests/e2e/*.hurl</code></p
         </ol>
         <p class="note">
           <template type="language-group">
-            <span language="en">Change the default test:test account in config/auth.php before deploying.</span>
-            <span language="ja">デプロイ前に、config/auth.php の既定アカウント test:test を変更してください。</span>
-            <span language="zh">部署前请修改 config/auth.php 中的默认账号 test:test。</span>
-            <span language="es">Cambie la cuenta predeterminada test:test en config/auth.php antes de desplegar.</span>
-            <span language="ru">Перед развёртыванием смените учётную запись по умолчанию test:test в config/auth.php.</span>
-            <span language="de">Ändern Sie vor dem Deployment das Standardkonto test:test in config/auth.php.</span>
+            <span language="en">Before deploying, replace the default test:test account by setting the HOVELAPI_AUTH_USER and HOVELAPI_AUTH_PASSWORD_HASH environment variables.</span>
+            <span language="ja">デプロイ前に、環境変数 HOVELAPI_AUTH_USER と HOVELAPI_AUTH_PASSWORD_HASH を設定して、既定のアカウント test:test を置き換えてください。</span>
+            <span language="zh">部署前请设置环境变量 HOVELAPI_AUTH_USER 和 HOVELAPI_AUTH_PASSWORD_HASH，以替换默认账号 test:test。</span>
+            <span language="es">Antes de desplegar, sustituya la cuenta predeterminada test:test definiendo las variables de entorno HOVELAPI_AUTH_USER y HOVELAPI_AUTH_PASSWORD_HASH.</span>
+            <span language="ru">Перед развёртыванием замените учётную запись по умолчанию test:test, задав переменные окружения HOVELAPI_AUTH_USER и HOVELAPI_AUTH_PASSWORD_HASH.</span>
+            <span language="de">Ersetzen Sie vor dem Deployment das Standardkonto test:test, indem Sie die Umgebungsvariablen HOVELAPI_AUTH_USER und HOVELAPI_AUTH_PASSWORD_HASH setzen.</span>
           </template>
         </p>
       </div>

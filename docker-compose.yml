@@ -5,6 +5,10 @@ services:
       target: dev
     ports:
       - "8080:8080"
+    environment:
+      # Passed through from the host or .env when set (default account: test:test)
+      - HOVELAPI_AUTH_USER
+      - HOVELAPI_AUTH_PASSWORD_HASH
     volumes:
       - .:/app
       # Keep the vendor/ installed in the image instead of the host's
