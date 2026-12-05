@@ -54,6 +54,11 @@ try {
 } catch (RuntimeException $e) {
     // Fail closed: log the reason and refuse every request without exposing details
     error_log($e->getMessage());
+    if (PHP_SAPI === 'cli') {
+        // Exit non-zero so that CLI runs such as PHPUnit do not pass silently
+        fwrite(STDERR, 'Server configuration error.' . PHP_EOL);
+        exit(1);
+    }
     http_response_code(500);
     header('Content-Type: text/plain; charset=utf-8');
     exit('Server configuration error.');

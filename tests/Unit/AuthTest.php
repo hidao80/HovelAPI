@@ -94,6 +94,22 @@ final class AuthTest extends TestCase
         addEnvAccount($hashes, $env);
     }
 
+    public function testCliExitsNonZeroForInvalidEnv(): void
+    {
+        // Only one of the two variables is set, so the configuration is invalid.
+        $env = array_merge(getenv(), ['HOVELAPI_AUTH_USER' => 'alice']);
+        unset($env['HOVELAPI_AUTH_PASSWORD_HASH']);
+        $null = PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null';
+        $command = [PHP_BINARY, dirname(__DIR__, 2) . '/app/framework/auth.php'];
+
+        $process = proc_open($command, [1 => ['file', $null, 'w'], 2 => ['file', $null, 'w']], $pipes, null, $env);
+        if (!is_resource($process)) {
+            throw new RuntimeException('Failed to start PHP.');
+        }
+
+        $this->assertSame(1, proc_close($process));
+    }
+
     public function testReturnsUserNameForValidCredentials(): void
     {
         $_SERVER['PHP_AUTH_USER'] = 'test';
