@@ -50,7 +50,7 @@ function addEnvAccount(array $hashes, array $env): array
 }
 
 try {
-    $hashes = addEnvAccount($hashes, getenv());
+    $hashes = addEnvAccount($hashes ?? [], getenv());
 } catch (RuntimeException $e) {
     // Fail closed: log the reason and refuse every request without exposing details
     error_log($e->getMessage());
