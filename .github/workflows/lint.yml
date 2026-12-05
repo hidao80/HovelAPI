@@ -10,17 +10,18 @@ permissions:
 
 jobs:
   lint:
-    runs-on: ubuntu-slim
+    # Official PHP image: avoids installing PHP on every run (setup-php took 2-3.5 minutes)
+    runs-on: ubuntu-latest
+    container: php:8.5-cli
     steps:
+      - name: Install Git
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends git
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-
-      - name: Setup PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40
-        with:
-          php-version: '8.5'
-          coverage: none
 
       - name: Get changed files
         id: changed-files

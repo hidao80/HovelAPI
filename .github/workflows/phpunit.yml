@@ -10,20 +10,25 @@ permissions:
 
 jobs:
   phpunit:
-    runs-on: ubuntu-slim
+    # Official PHP image: avoids installing PHP on every run (setup-php took 2-3.5 minutes)
+    runs-on: ubuntu-latest
+    container: php:${{ matrix.php-version }}-cli
     strategy:
       matrix:
         php-version: ['8.4', '8.5']
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Git and Composer
+        env:
+          COMPOSER_VERSION: '2.11.3'
+          COMPOSER_SHA256: '04f8b003da4e3a2459056591fbfebd02b4dc3e5adeb158616b90cf55a65113ec'
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends git unzip
+          curl -fsSLo /usr/local/bin/composer "https://getcomposer.org/download/${COMPOSER_VERSION}/composer.phar"
+          echo "${COMPOSER_SHA256}  /usr/local/bin/composer" | sha256sum -c -
+          chmod +x /usr/local/bin/composer
 
-      - name: Setup PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40
-        with:
-          php-version: ${{ matrix.php-version }}
-          tools: composer
-          extensions: curl
-          coverage: none
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Get composer cache directory
         id: composer-cache
