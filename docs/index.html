@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HovelAPI - A tiny framework-less REST API for PHP</title>
+  <meta name="description" content="A tiny framework-less REST API for PHP, built on AltoRouter. Routing, Basic authentication and multilingual messages in a handful of plain PHP files.">
+  <link rel="icon" type="image/svg+xml" href="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1f6d6.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HovelAPI">
+  <meta property="og:title" content="HovelAPI - A tiny framework-less REST API for PHP">
+  <meta property="og:description" content="A tiny framework-less REST API for PHP, built on AltoRouter. Routing, Basic authentication and multilingual messages in a handful of plain PHP files.">
+  <meta property="og:url" content="https://hidao80.github.io/HovelAPI/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/hidao80/HovelAPI/main/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HovelAPI - A tiny framework-less REST API for PHP">
+  <meta name="twitter:description" content="A tiny framework-less REST API for PHP, built on AltoRouter. Routing, Basic authentication and multilingual messages in a handful of plain PHP files.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/hidao80/HovelAPI/main/social-preview.png">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "HovelAPI",
+      "description": "A tiny framework-less REST API for PHP, built on AltoRouter. Routing, Basic authentication and multilingual messages in a handful of plain PHP files.",
+      "url": "https://hidao80.github.io/HovelAPI/",
+      "codeRepository": "https://github.com/hidao80/HovelAPI",
+      "programmingLanguage": "PHP",
+      "runtimePlatform": "PHP 8.4+",
+      "license": "https://opensource.org/licenses/MIT",
+      "image": "https://raw.githubusercontent.com/hidao80/HovelAPI/main/social-preview.png",
+      "author": {
+        "@type": "Person",
+        "name": "hidao80",
+        "url": "https://github.com/hidao80"
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/multilanguagejs@2.0.1/dist/multilanguagejs.umd.cjs" integrity="sha384-gChgPd+azdS1+Ewl3Sdn3eAMn6IK/1fgHQ8y7jClK8HbRGEy1Iw5KHomRMh8TxmL" crossorigin="anonymous"></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./"><img src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1f6d6.svg" alt="" width="28" height="28">HovelAPI</a>
+      <label class="lang-switch">
+        <span class="visually-hidden">
+          <template type="language-group">
+            <span language="en">Language</span>
+            <span language="ja">言語</span>
+            <span language="zh">语言</span>
+            <span language="es">Idioma</span>
+            <span language="ru">Язык</span>
+            <span language="de">Sprache</span>
+          </template>
+        </span>
+        <select id="lang-select">
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="zh">中文</option>
+          <option value="es">Español</option>
+          <option value="ru">Русский</option>
+          <option value="de">Deutsch</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <img class="hero-icon" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1f6d6.svg" alt="" width="96" height="96">
+        <h1>HovelAPI</h1>
+        <p class="lead">
+          <template type="language-group">
+            <span language="en">A tiny framework-less REST API for PHP, built on AltoRouter. Routing, Basic authentication and multilingual messages in a handful of plain PHP files.</span>
+            <span language="ja">AltoRouter をベースにした、フレームワークを使わない PHP 製の小さな REST API です。ルーティング、Basic 認証、多言語メッセージを、わずかな素の PHP ファイルで実現します。</span>
+            <span language="zh">基于 AltoRouter、不依赖框架的 PHP 小型 REST API。只用少量纯 PHP 文件即可实现路由、Basic 认证和多语言消息。</span>
+            <span language="es">Una pequeña API REST para PHP sin framework, construida sobre AltoRouter. Enrutamiento, autenticación Basic y mensajes multilingües en unos pocos archivos PHP simples.</span>
+            <span language="ru">Небольшой REST API на PHP без фреймворка, построенный на AltoRouter. Маршрутизация, Basic-аутентификация и многоязычные сообщения в нескольких простых PHP-файлах.</span>
+            <span language="de">Eine kleine, frameworklose REST-API für PHP auf Basis von AltoRouter. Routing, Basic-Authentifizierung und mehrsprachige Meldungen in wenigen einfachen PHP-Dateien.</span>
+          </template>
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#quick-start">
+            <template type="language-group">
+              <span language="en">Get started</span>
+              <span language="ja">はじめる</span>
+              <span language="zh">开始使用</span>
+              <span language="es">Empezar</span>
+              <span language="ru">Начать</span>
+              <span language="de">Loslegen</span>
+            </template>
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/hidao80/HovelAPI"><svg class="icon" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <template type="language-group">
+              <span language="en">View on GitHub</span>
+              <span language="ja">GitHub で見る</span>
+              <span language="zh">在 GitHub 上查看</span>
+              <span language="es">Ver en GitHub</span>
+              <span language="ru">Открыть на GitHub</span>
+              <span language="de">Auf GitHub ansehen</span>
+            </template>
+          </a>
+        </div>
+        <div class="code-row">
+          <pre><code>git clone https://github.com/hidao80/HovelAPI</code></pre>
+          <button type="button" class="copy-btn" aria-label="Copy"><svg class="icon icon-copy" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="preview" class="section">
+      <div class="container">
+        <h2>
+          <template type="language-group">
+            <span language="en">Preview</span>
+            <span language="ja">プレビュー</span>
+            <span language="zh">预览</span>
+            <span language="es">Vista previa</span>
+            <span language="ru">Предпросмотр</span>
+            <span language="de">Vorschau</span>
+          </template>
+        </h2>
+        <figure class="preview">
+          <img src="https://raw.githubusercontent.com/hidao80/HovelAPI/main/social-preview.png" width="1280" height="640" loading="lazy" alt="HovelAPI social preview">
+          <figcaption>
+            <template type="language-group">
+              <span language="en">A request with Basic authentication returns the user as JSON.</span>
+              <span language="ja">Basic 認証付きでリクエストすると、ユーザー情報が JSON で返ります。</span>
+              <span language="zh">携带 Basic 认证发送请求后，将以 JSON 返回用户信息。</span>
+              <span language="es">Una petición con autenticación Basic devuelve el usuario en JSON.</span>
+              <span language="ru">Запрос с Basic-аутентификацией возвращает пользователя в формате JSON.</span>
+              <span language="de">Eine Anfrage mit Basic-Authentifizierung liefert den Benutzer als JSON.</span>
+            </template>
+          </figcaption>
+        </figure>
+        <pre class="response"><code><span class="tok-method">GET</span> /api/v1/users/7
+<span class="tok-muted">Authorization: Basic dGVzdDp0ZXN0</span>
+
+<span class="tok-ok">HTTP/1.1 200 OK</span>
+{"id":7,"name":"Morgan"}</code></pre>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <h2>
+          <template type="language-group">
+            <span language="en">Features</span>
+            <span language="ja">機能</span>
+            <span language="zh">功能</span>
+            <span language="es">Características</span>
+            <span language="ru">Возможности</span>
+            <span language="de">Funktionen</span>
+          </template>
+        </h2>
+        <div class="grid">
+        <article class="card">
+          <h3>
+            <template type="language-group">
+              <span language="en">No framework</span>
+              <span language="ja">フレームワーク不要</span>
+              <span language="zh">无需框架</span>
+              <span language="es">Sin framework</span>
+              <span language="ru">Без фреймворка</span>
+              <span language="de">Kein Framework</span>
+            </template>
+          </h3>
+          <p>
+            <template type="language-group">
+              <span language="en">Plain PHP with no runtime dependencies. The whole request flow fits in public/index.php.</span>
+              <span language="ja">実行時の依存がない素の PHP です。リクエスト処理の流れは public/index.php に収まっています。</span>
+              <span language="zh">纯 PHP，运行时无任何依赖。整个请求流程都在 public/index.php 中。</span>
+              <span language="es">PHP puro sin dependencias en tiempo de ejecución. Todo el flujo de la petición cabe en public/index.php.</span>
+              <span language="ru">Чистый PHP без зависимостей во время выполнения. Весь путь запроса умещается в public/index.php.</span>
+              <span language="de">Reines PHP ohne Laufzeitabhängigkeiten. Der gesamte Request-Ablauf passt in public/index.php.</span>
+            </template>
+          </p>
+        </article>
+        <article class="card">
+          <h3>
+            <template type="language-group">
+              <span language="en">Routing with AltoRouter</span>
+              <span language="ja">AltoRouter によるルーティング</span>
+              <span language="zh">基于 AltoRouter 的路由</span>
+              <span language="es">Enrutamiento con AltoRouter</span>
+              <span language="ru">Маршрутизация через AltoRouter</span>
+              <span language="de">Routing mit AltoRouter</span>
+            </template>
+          </h3>
+          <p>
+            <template type="language-group">
+              <span language="en">Map routes with typed parameters such as /api/v1/users/[i:id] in routes/api.php.</span>
+              <span language="ja">routes/api.php で /api/v1/users/[i:id] のような型付きパラメーター付きのルートを定義できます。</span>
+              <span language="zh">在 routes/api.php 中定义带类型参数的路由，例如 /api/v1/users/[i:id]。</span>
+              <span language="es">Define rutas con parámetros tipados como /api/v1/users/[i:id] en routes/api.php.</span>
+              <span language="ru">Описывайте маршруты с типизированными параметрами, например /api/v1/users/[i:id], в routes/api.php.</span>
+              <span language="de">Definieren Sie Routen mit typisierten Parametern wie /api/v1/users/[i:id] in routes/api.php.</span>
+            </template>
+          </p>
+        </article>
+        <article class="card">
+          <h3>
+            <template type="language-group">
+              <span language="en">Basic authentication</span>
+              <span language="ja">Basic 認証</span>
+              <span language="zh">Basic 认证</span>
+              <span language="es">Autenticación Basic</span>
+              <span language="ru">Basic-аутентификация</span>
+              <span language="de">Basic-Authentifizierung</span>
+            </template>
+          </h3>
+          <p>
+            <template type="language-group">
+              <span language="en">Every request is checked against bcrypt hashes registered in config/auth.php.</span>
+              <span language="ja">すべてのリクエストを、config/auth.php に登録した bcrypt ハッシュで照合します。</span>
+              <span language="zh">所有请求都会与 config/auth.php 中登记的 bcrypt 哈希进行校验。</span>
+              <span language="es">Cada petición se verifica con los hashes bcrypt registrados en config/auth.php.</span>
+              <span language="ru">Каждый запрос проверяется по bcrypt-хешам, заданным в config/auth.php.</span>
+              <span language="de">Jede Anfrage wird gegen die in config/auth.php hinterlegten bcrypt-Hashes geprüft.</span>
+            </template>
+          </p>
+        </article>
+        <article class="card">
+          <h3>
+            <template type="language-group">
+              <span language="en">Multilingual messages</span>
+              <span language="ja">多言語メッセージ</span>
+              <span language="zh">多语言消息</span>
+              <span language="es">Mensajes multilingües</span>
+              <span language="ru">Многоязычные сообщения</span>
+              <span language="de">Mehrsprachige Meldungen</span>
+            </template>
+          </h3>
+          <p>
+            <template type="language-group">
+              <span language="en">Messages switch between English and Japanese by the Accept-Language header via __(). Add languages in app/lang/.</span>
+              <span language="ja">__() で Accept-Language ヘッダーに応じて英語と日本語を切り替えます。app/lang/ に言語を追加できます。</span>
+              <span language="zh">通过 __() 根据 Accept-Language 请求头在英语和日语之间切换。可在 app/lang/ 中添加语言。</span>
+              <span language="es">Los mensajes cambian entre inglés y japonés según la cabecera Accept-Language mediante __(). Añada idiomas en app/lang/.</span>
+              <span language="ru">Функция __() переключает сообщения между английским и японским по заголовку Accept-Language. Языки добавляются в app/lang/.</span>
+              <span language="de">Meldungen wechseln über __() anhand des Accept-Language-Headers zwischen Englisch und Japanisch. Weitere Sprachen kommen nach app/lang/.</span>
+            </template>
+          </p>
+        </article>
+        <article class="card">
+          <h3>
+            <template type="language-group">
+              <span language="en">FrankenPHP container</span>
+              <span language="ja">FrankenPHP コンテナ</span>
+              <span language="zh">FrankenPHP 容器</span>
+              <span language="es">Contenedor FrankenPHP</span>
+              <span language="ru">Контейнер FrankenPHP</span>
+              <span language="de">FrankenPHP-Container</span>
+            </template>
+          </h3>
+          <p>
+            <template type="language-group">
+              <span language="en">A multi-stage Dockerfile with dev and prod targets, running as a non-root user on port 8080.</span>
+              <span language="ja">dev と prod のステージを持つマルチステージ Dockerfile で、非 root ユーザーとしてポート 8080 で動作します。</span>
+              <span language="zh">包含 dev 和 prod 阶段的多阶段 Dockerfile，以非 root 用户在 8080 端口运行。</span>
+              <span language="es">Un Dockerfile multietapa con objetivos dev y prod, que se ejecuta como usuario no root en el puerto 8080.</span>
+              <span language="ru">Многоэтапный Dockerfile с целями dev и prod, работает от имени непривилегированного пользователя на порту 8080.</span>
+              <span language="de">Ein Multi-Stage-Dockerfile mit dev- und prod-Targets, das als Nicht-Root-Benutzer auf Port 8080 läuft.</span>
+            </template>
+          </p>
+        </article>
+        <article class="card">
+          <h3>
+            <template type="language-group">
+              <span language="en">Tested in CI</span>
+              <span language="ja">CI でテスト</span>
+              <span language="zh">在 CI 中测试</span>
+              <span language="es">Probado en CI</span>
+              <span language="ru">Проверено в CI</span>
+              <span language="de">In CI getestet</span>
+            </template>
+          </h3>
+          <p>
+            <template type="language-group">
+              <span language="en">GitHub Actions run PHPUnit, PHPStan, php -l, composer audit, a Docker build and Hurl E2E tests.</span>
+              <span language="ja">GitHub Actions で PHPUnit、PHPStan、php -l、composer audit、Docker ビルド、Hurl による E2E テストを実行します。</span>
+              <span language="zh">GitHub Actions 会运行 PHPUnit、PHPStan、php -l、composer audit、Docker 构建以及 Hurl E2E 测试。</span>
+              <span language="es">GitHub Actions ejecuta PHPUnit, PHPStan, php -l, composer audit, una compilación Docker y pruebas E2E con Hurl.</span>
+              <span language="ru">GitHub Actions запускает PHPUnit, PHPStan, php -l, composer audit, сборку Docker и E2E-тесты на Hurl.</span>
+              <span language="de">GitHub Actions führt PHPUnit, PHPStan, php -l, composer audit, einen Docker-Build und Hurl-E2E-Tests aus.</span>
+            </template>
+          </p>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quick-start" class="section">
+      <div class="container">
+        <h2>
+          <template type="language-group">
+            <span language="en">Quick Start</span>
+            <span language="ja">クイックスタート</span>
+            <span language="zh">快速开始</span>
+            <span language="es">Inicio rápido</span>
+            <span language="ru">Быстрый старт</span>
+            <span language="de">Schnellstart</span>
+          </template>
+        </h2>
+        <ol class="steps">
+        <li class="step">
+          <h3>
+            <template type="language-group">
+              <span language="en">Run locally (PHP 8.4.1 or later)</span>
+              <span language="ja">ローカルで実行（PHP 8.4.1 以上）</span>
+              <span language="zh">本地运行（PHP 8.4.1 及以上）</span>
+              <span language="es">Ejecutar en local (PHP 8.4.1 o superior)</span>
+              <span language="ru">Локальный запуск (PHP 8.4.1 или новее)</span>
+              <span language="de">Lokal ausführen (PHP 8.4.1 oder neuer)</span>
+            </template>
+          </h3>
+          <div class="code-row">
+            <pre><code>git clone https://github.com/hidao80/HovelAPI
+cd HovelAPI
+php -S localhost:8080 -t public</code></pre>
+            <button type="button" class="copy-btn" aria-label="Copy"><svg class="icon icon-copy" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </li>
+        <li class="step">
+          <h3>
+            <template type="language-group">
+              <span language="en">Call the API (default account test:test)</span>
+              <span language="ja">API を呼び出す（既定のアカウントは test:test）</span>
+              <span language="zh">调用 API（默认账号 test:test）</span>
+              <span language="es">Llamar a la API (cuenta predeterminada test:test)</span>
+              <span language="ru">Вызов API (учётная запись по умолчанию test:test)</span>
+              <span language="de">API aufrufen (Standardkonto test:test)</span>
+            </template>
+          </h3>
+          <div class="code-row">
+            <pre><code>curl -u test:test http://localhost:8080/api/v1/users/7</code></pre>
+            <button type="button" class="copy-btn" aria-label="Copy"><svg class="icon icon-copy" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </li>
+        <li class="step">
+          <h3>
+            <template type="language-group">
+              <span language="en">Run with Docker</span>
+              <span language="ja">Docker で実行</span>
+              <span language="zh">使用 Docker 运行</span>
+              <span language="es">Ejecutar con Docker</span>
+              <span language="ru">Запуск в Docker</span>
+              <span language="de">Mit Docker ausführen</span>
+            </template>
+          </h3>
+          <div class="code-row">
+            <pre><code>docker compose up</code></pre>
+            <button type="button" class="copy-btn" aria-label="Copy"><svg class="icon icon-copy" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </li>
+        <li class="step">
+          <h3>
+            <template type="language-group">
+              <span language="en">Production image</span>
+              <span language="ja">本番用イメージ</span>
+              <span language="zh">生产镜像</span>
+              <span language="es">Imagen de producción</span>
+              <span language="ru">Продакшен-образ</span>
+              <span language="de">Produktions-Image</span>
+            </template>
+          </h3>
+          <div class="code-row">
+            <pre><code>docker build --target prod -t hovelapi .
+docker run -p 8080:8080 hovelapi</code></pre>
+            <button type="button" class="copy-btn" aria-label="Copy"><svg class="icon icon-copy" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </li>
+        <li class="step">
+          <h3>
+            <template type="language-group">
+              <span language="en">Run tests</span>
+              <span language="ja">テストを実行</span>
+              <span language="zh">运行测试</span>
+              <span language="es">Ejecutar pruebas</span>
+              <span language="ru">Запуск тестов</span>
+              <span language="de">Tests ausführen</span>
+            </template>
+          </h3>
+          <div class="code-row">
+            <pre><code>composer install
+composer test
+hurl --test --variable base_url=http://localhost:8080 tests/e2e/*.hurl</code></pre>
+            <button type="button" class="copy-btn" aria-label="Copy"><svg class="icon icon-copy" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </li>
+        </ol>
+        <p class="note">
+          <template type="language-group">
+            <span language="en">Change the default test:test account in config/auth.php before deploying.</span>
+            <span language="ja">デプロイ前に、config/auth.php の既定アカウント test:test を変更してください。</span>
+            <span language="zh">部署前请修改 config/auth.php 中的默认账号 test:test。</span>
+            <span language="es">Cambie la cuenta predeterminada test:test en config/auth.php antes de desplegar.</span>
+            <span language="ru">Перед развёртыванием смените учётную запись по умолчанию test:test в config/auth.php.</span>
+            <span language="de">Ändern Sie vor dem Deployment das Standardkonto test:test in config/auth.php.</span>
+          </template>
+        </p>
+      </div>
+    </section>
+
+    <section id="tech-stack" class="section">
+      <div class="container">
+        <h2>
+          <template type="language-group">
+            <span language="en">Tech Stack</span>
+            <span language="ja">技術スタック</span>
+            <span language="zh">技术栈</span>
+            <span language="es">Tecnologías</span>
+            <span language="ru">Технологии</span>
+            <span language="de">Tech-Stack</span>
+          </template>
+        </h2>
+        <ul class="badges">
+        <li class="badge">PHP 8.4+</li>
+        <li class="badge">AltoRouter</li>
+        <li class="badge">FrankenPHP</li>
+        <li class="badge">Docker / Podman</li>
+        <li class="badge">PHPUnit</li>
+        <li class="badge">PHPStan</li>
+        <li class="badge">Hurl</li>
+        <li class="badge">GitHub Actions</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2022 hidao80 &middot; <a href="https://github.com/hidao80/HovelAPI/blob/main/LICENSE">
+        <template type="language-group">
+          <span language="en">Released under the MIT License.</span>
+          <span language="ja">MIT ライセンスで公開しています。</span>
+          <span language="zh">基于 MIT 许可证发布。</span>
+          <span language="es">Publicado bajo la licencia MIT.</span>
+          <span language="ru">Распространяется по лицензии MIT.</span>
+          <span language="de">Veröffentlicht unter der MIT-Lizenz.</span>
+        </template>
+      </a></p>
+      <p><a href="https://github.com/hidao80/HovelAPI">GitHub</a> &middot; <a href="https://github.com/jdecked/twemoji">
+        <template type="language-group">
+          <span language="en">Emoji graphics by Twemoji, licensed under CC-BY 4.0.</span>
+          <span language="ja">絵文字画像は Twemoji（CC-BY 4.0）を使用しています。</span>
+          <span language="zh">表情图片来自 Twemoji，采用 CC-BY 4.0 许可。</span>
+          <span language="es">Gráficos de emoji de Twemoji, con licencia CC-BY 4.0.</span>
+          <span language="ru">Эмодзи — Twemoji, лицензия CC-BY 4.0.</span>
+          <span language="de">Emoji-Grafiken von Twemoji, lizenziert unter CC-BY 4.0.</span>
+        </template>
+      </a></p>
+    </div>
+  </footer>
+</body>
+</html>

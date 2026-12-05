@@ -1,0 +1,40 @@
+# HovelAPI
+
+> A tiny framework-less REST API for PHP (8.4.1 or later), built on AltoRouter. It provides routing, Basic authentication with bcrypt hashes, and multilingual messages (English / Japanese, selected by the Accept-Language header) in a handful of plain PHP files with no runtime dependencies. Licensed under MIT.
+
+Request flow: `public/index.php` loads `app/framework/requires.php` (auth, AltoRouter, i18n), loads API functions from `app/api/v1/functions.php`, runs `requireBasicAuth()` on every request, loads routes from `routes/api.php`, then dispatches the matched route or returns 404.
+
+Key conventions:
+
+- Routes are declared in `routes/api.php` with AltoRouter syntax, e.g. `$router->map('GET', '/api/v1/users/[i:id]', fn ...)`.
+- API functions are declared in `app/api/v1/functions.php`. New routes and API files must be loaded with `require_once` in `public/index.php`.
+- Basic authentication accounts are bcrypt hashes in the `$hashes` array in `config/auth.php` (default account: `test:test`; change it before deploying).
+- Dictionary files in `app/lang/` return an associative array (`return ['keyword' => 'translation'];`). Each language must be registered in the `LANG_FILES` constant in `app/framework/lang.php`. Translate with `__('keyword')`; unregistered languages fall back to English.
+- Example: `curl -u test:test http://localhost:8080/api/v1/users/7` returns `{"id":7,"name":"Morgan"}`.
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/hidao80/HovelAPI/main/README.md): Install, usage, multilingual setup, Basic authentication, Docker / Podman quick start and testing
+- [Landing page](https://hidao80.github.io/HovelAPI/): Project overview and quick start in six languages
+
+## Source
+
+- [public/index.php](https://raw.githubusercontent.com/hidao80/HovelAPI/main/public/index.php): Entry point and request flow
+- [routes/api.php](https://raw.githubusercontent.com/hidao80/HovelAPI/main/routes/api.php): Route definitions
+- [app/api/v1/functions.php](https://raw.githubusercontent.com/hidao80/HovelAPI/main/app/api/v1/functions.php): API functions called by routes
+- [app/framework/auth.php](https://raw.githubusercontent.com/hidao80/HovelAPI/main/app/framework/auth.php): Basic authentication (`requireBasicAuth()`)
+- [app/framework/lang.php](https://raw.githubusercontent.com/hidao80/HovelAPI/main/app/framework/lang.php): Language detection, `LANG_FILES` allowlist and `__()` translator
+- [config/auth.php](https://raw.githubusercontent.com/hidao80/HovelAPI/main/config/auth.php): Basic authentication accounts (bcrypt hashes)
+
+## Development
+
+- [Dockerfile](https://raw.githubusercontent.com/hidao80/HovelAPI/main/Dockerfile): FrankenPHP multi-stage image (`dev` / `prod` targets, non-root, port 8080)
+- [docker-compose.yml](https://raw.githubusercontent.com/hidao80/HovelAPI/main/docker-compose.yml): Development environment
+- [composer.json](https://raw.githubusercontent.com/hidao80/HovelAPI/main/composer.json): PHP version requirement and test scripts (`composer test`, `test:unit`, `test:feature`)
+- [tests/e2e/api.hurl](https://raw.githubusercontent.com/hidao80/HovelAPI/main/tests/e2e/api.hurl): Hurl E2E tests (`hurl --test --variable base_url=http://localhost:8080 tests/e2e/*.hurl`)
+
+## Optional
+
+- [AltoRouter](http://altorouter.com/): Routing library documentation
+- [FrankenPHP](https://frankenphp.dev/): PHP application server used by the container image
+- [LICENSE](https://raw.githubusercontent.com/hidao80/HovelAPI/main/LICENSE): MIT License
